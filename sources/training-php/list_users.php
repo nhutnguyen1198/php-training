@@ -6,10 +6,10 @@ $userModel = new UserModel();
 
 // Kiểm tra token
 $userId = checkAuth();
-if (!$userId) {
-    header("Location: login.php");
-    exit;
-}
+// if (!$userId) {
+//     header("Location: login.php");
+//     exit;
+// }
 
 // Load dữ liệu
 $params = [];
@@ -50,8 +50,8 @@ $currentUser = $userModel->findUserById($userId);
                         <tr>
                             <th scope="row"><?php echo htmlspecialchars($user['id']) ?></th>
                             <td><?php echo htmlspecialchars($user['name']) ?></td>
-                            <td><?php echo htmlspecialchars($user['fullname']) ?></td>
-                            <td><?php echo htmlspecialchars($user['type']) ?></td>
+                            <td><?php echo !empty($user['fullname']) ? htmlspecialchars($user['fullname']) : ''; ?></td>
+                            <td><?php echo !empty($user['type']) ? htmlspecialchars($user['type']) : '' ?></td>
                             <td>
                                 <a href="form_user.php?id=<?php echo urlencode($user['id']) ?>">
                                     <i class="fa fa-pencil-square-o" aria-hidden="true" title="Update"></i>
