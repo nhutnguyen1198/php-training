@@ -3,13 +3,14 @@ require_once 'models/UserModel.php';
 require_once 'checkAuth.php';
 
 $userModel = new UserModel();
-
 // Kiểm tra token
 $userId = checkAuth();
-// if (!$userId) {
-//     header("Location: login.php");
-//     exit;
-// }
+if (!$userId) {
+    // Chuyển hướng về trang đăng nhập nếu không có token hợp lệ
+    header("Location: login.php");
+    exit;
+}
+
 
 // Load dữ liệu
 $params = [];
@@ -18,7 +19,6 @@ if (!empty($_GET['keyword'])) {
 }
 
 $users = $userModel->getUsers($params);
-$currentUser = $userModel->findUserById($userId);
 ?>
 <!DOCTYPE html>
 <html>
@@ -26,6 +26,7 @@ $currentUser = $userModel->findUserById($userId);
 <head>
     <title>Home</title>
     <?php include 'views/meta.php' ?>
+
 </head>
 
 <body>

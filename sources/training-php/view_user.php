@@ -40,15 +40,15 @@ if (!empty($_POST['submit'])) {
             <input type="hidden" name="id" value="<?php echo $id ?>">
             <div class="form-group">
                 <label for="name">Name</label>
-                <span><?php if (!empty($user[0]['name'])) echo $user[0]['name'] ?></span>
+                <span><?php echo !empty($user['name']) ? htmlspecialchars($user['name']) : ''; ?></span>
             </div>
             <div class="form-group">
-                <label for="password">Fullname</label>
-                <span><?php if (!empty($user[0]['name'])) echo $user[0]['fullname'] ?></span>
+                <label for="fullname">Fullname</label>
+                <span><?php echo !empty($user['fullname']) ? htmlspecialchars($user['fullname']) : ''; ?></span>
             </div>
             <div class="form-group">
-                <label for="password">Email</label>
-                <span><?php if (!empty($user[0]['name'])) echo $user[0]['email'] ?></span>
+                <label for="email">Email</label>
+                <span><?php echo !empty($user['email']) ? htmlspecialchars($user['email']) : ''; ?></span>
             </div>
         </form>
     <?php } else { ?>

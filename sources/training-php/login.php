@@ -96,31 +96,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <script>
         document.getElementById('loginForm').addEventListener('submit', async function (e) {
             e.preventDefault();
-
             const form = e.target;
             const data = new FormData(form);
-            const errorDiv = document.getElementById('loginError');
-
-            errorDiv.textContent = ''; // reset lỗi
-
-            try {
-                const res = await fetch(form.action || window.location.pathname, {
-                    method: 'POST',
-                    body: data
-                });
-
-                if (!res.ok) throw new Error(`Server returned ${res.status}`);
-                const result = await res.json();
-
-                if (result.token) {
-                    localStorage.setItem('token', result.token);
-                    // Redirect ngay lập tức
-                    window.location.href = 'list_users.php';
-                } else {
-                    errorDiv.textContent = result.error || 'Login failed';
-                }
-            } catch (err) {
-                errorDiv.textContent = 'Network/server error, please try again.';
+            const res = await fetch(form.action || window.location.pathname, { method: 'POST', body: data });
+            const result = await res.json();
+            if (result.token) {
+                localStorage.setItem('token', result.token);
+                // set cookie synchronously then redirect
+                document.cookie = "auth_token=" + result.token + "; path=/";
+                window.location.href = 'list_users.php';
+            } else {
+                // handle error
             }
         });
     </script>
